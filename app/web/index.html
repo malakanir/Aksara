@@ -1,46 +1,112 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
+  <!-- Base href is replaced by `flutter build web --base-href ...`. -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Konverter Latin ↔ Aksara Jawa gratis: tulis, konversi, dan salin aksara Jawa dengan keyboard aksara dan pilihan aksara murda.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ECE5D3">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1B1D24">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://aksarajawa.malakanir.my.id/">
 
-  <!-- iOS meta tags & icons -->
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Aksara Jawa">
+  <meta property="og:title" content="Aksara Jawa — Konverter Latin ↔ Aksara Jawa">
+  <meta property="og:description" content="Tulis, konversi, dan salin aksara Jawa dengan keyboard aksara dan pilihan aksara murda.">
+  <meta property="og:url" content="https://aksarajawa.malakanir.my.id/">
+  <meta property="og:image" content="https://aksarajawa.malakanir.my.id/icons/Icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Aksara Jawa — Konverter Latin ↔ Aksara Jawa">
+  <meta name="twitter:description" content="Tulis, konversi, dan salin aksara Jawa dengan keyboard aksara dan pilihan aksara murda.">
+  <meta name="twitter:image" content="https://aksarajawa.malakanir.my.id/icons/Icon-512.png">
+
+  <!-- iOS / PWA -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="nulis_aksara">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>nulis_aksara</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Aksara Jawa">
+  <link rel="apple-touch-icon" href="icons/Icon-180.png">
+  <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
+  <title>Aksara Jawa — Konverter Latin ↔ Aksara Jawa</title>
+
+  <style>
+    @font-face {
+      font-family: 'Noto Sans Javanese';
+      src: url('assets/assets/fonts/NotoSansJavanese-Variable.ttf') format('truetype');
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light dark;
+      --paper: #ECE5D3;
+      --ink: #1F2A44;
+      --muted: #625B4D;
+      --gold: #7A5A0E;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #1B1D24; --ink: #E9E2CE; --muted: #A39C88; --gold: #D2AE5A; }
+    }
+    html, body { margin: 0; min-height: 100%; background: var(--paper); }
+    #splash {
+      position: fixed; inset: 0; z-index: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      background: var(--paper); color: var(--ink);
+      font-family: Georgia, 'Times New Roman', serif; text-align: center;
+      transition: opacity .28s ease;
+    }
+    #splash.hidden { opacity: 0; pointer-events: none; }
+    #splash .mark {
+      font-family: 'Noto Sans Javanese', 'Noto Serif Javanese', 'Javanese Text', serif;
+      font-size: 56px; line-height: 1.2; color: var(--gold);
+    }
+    #splash .name { font-size: 22px; font-weight: 600; letter-spacing: .01em; }
+    #splash .note { font-size: 13px; font-style: italic; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { #splash { transition: none; } }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <div id="splash" aria-hidden="true">
+    <div class="mark">ꦄ</div>
+    <div class="name">Aksara Jawa</div>
+    <div class="note">Menyiapkan aksara…</div>
+  </div>
+  <noscript>Anda perlu mengaktifkan JavaScript untuk menjalankan konverter Aksara Jawa ini.</noscript>
+  <script>
+    (function () {
+      var splash = document.getElementById('splash');
+      if (!splash) return;
+      var done = false;
+      function hide() {
+        if (done) return;
+        done = true;
+        splash.classList.add('hidden');
+        setTimeout(function () { splash.remove(); }, 350);
+      }
+      window.addEventListener('flutter-first-frame', hide, { once: true });
+      if (window.MutationObserver) {
+        new MutationObserver(function () {
+          if (document.querySelector('flutter-view')) {
+            requestAnimationFrame(function () { requestAnimationFrame(hide); });
+          }
+        }).observe(document.body, { childList: true });
+      }
+    })();
+    // The Flutter engine mirrors the browser UI locale onto <html lang>. This
+    // app's copy is Indonesian only, so keep the document language pinned to
+    // `id` for screen readers and search engines.
+    (function () {
+      var root = document.documentElement;
+      if (!window.MutationObserver) return;
+      new MutationObserver(function () {
+        if (root.getAttribute('lang') !== 'id') root.setAttribute('lang', 'id');
+      }).observe(root, { attributes: true, attributeFilter: ['lang'] });
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

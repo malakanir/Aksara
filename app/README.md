@@ -1,17 +1,23 @@
-# nulis_aksara
+# Aksara Jawa (aplikasi Flutter)
 
-A new Flutter project.
+Kode sumber aplikasi web/Flutter untuk [Aksara Jawa](https://aksarajawa.malakanir.my.id/).
+Lihat [README utama](../README.md) untuk gambaran fitur dan catatan ortografi.
 
-## Getting Started
+## Struktur
 
-This project is a starting point for a Flutter application.
+- `lib/aksara_converter.dart` — konverter Latin ↔ Aksara Jawa (Dart murni, tanpa Flutter).
+- `lib/main.dart` — antarmuka konverter, tema lontar, dan keyboard aksara.
+- `test/` — tes konverter dan widget.
+- `web/` — metadata, manifest PWA, ikon, dan halaman pemuatan.
+- `assets/fonts/` — Noto Sans Javanese beserta lisensi OFL 1.1.
 
-A few resources to get you started if this is your first Flutter project:
+## Perintah
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+flutter pub get
+flutter test
+flutter analyze --no-fatal-infos   # info deprecated_member_use dari Flutter 3.50 masih ditoleransi
+flutter build web --release --base-href /
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Untuk pengembangan lokal: `flutter run -d chrome`.

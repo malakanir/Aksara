@@ -102,17 +102,23 @@ String _processWord(String word, bool useMurda) {
 
     if (!dead && k > 0 && _sigeg.containsKey(c)) {
       emit(_sigeg[c]!);
-    } else {
-      emit(writeCons(c, murda));
-      if (last != _cakra && last != _pengkal) {
-        if (next == null) {
-          emit(_pangkon);
-        } else {
-          dead = true;
-        }
+      continue;
+    }
+
+    emit(writeCons(c, murda));
+    if (last != _cakra && last != _pengkal) {
+      if (next == null) {
+        emit(_pangkon);
+      } else {
+        dead = true;
       }
+    } else {
+      // Cakra/pengkal are sandhangan: the cluster is still "dead", so it can
+      // take another pengkal (krya) or a pangkon + consonant (krsna).
+      dead = true;
     }
   }
+  if (dead) emit(_pangkon);
   return out.toString();
 }
 
