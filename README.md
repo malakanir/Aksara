@@ -50,5 +50,6 @@ Beberapa hal ini adalah keputusan desain konverter, bukan bug:
 
 ## Lisensi
 
-Font Noto Sans Javanese dilisensikan di bawah SIL Open Font License 1.1
-(lihat [`app/assets/fonts/OFL-NotoSansJavanese.txt`](app/assets/fonts/OFL-NotoSansJavanese.txt)).
+- Kode sumber aplikasi: [MIT License](LICENSE) © 2026 malakanir.
+- Font Noto Sans Javanese: SIL Open Font License 1.1
+  (lihat [`app/assets/fonts/OFL-NotoSansJavanese.txt`](app/assets/fonts/OFL-NotoSansJavanese.txt)).
